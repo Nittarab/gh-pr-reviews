@@ -35,6 +35,9 @@ gh pr-reviews --no-comments owner/repo 42
 
 # Include resolved threads
 gh pr-reviews --resolved owner/repo 42
+
+# Request review from users
+gh pr-reviews --request-review alice,bob owner/repo 42
 ```
 
 ## Flags

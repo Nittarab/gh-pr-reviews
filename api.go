@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"time"
 
@@ -309,4 +311,29 @@ func convertIssueComments(gqlComments []gqlIssueComment) []IssueComment {
 		})
 	}
 	return comments
+}
+
+// RequestReviewers adds reviewers to a PR via the REST API.
+func RequestReviewers(target *PRTarget, reviewers []string) error {
+	client, err := api.DefaultRESTClient()
+	if err != nil {
+		return fmt.Errorf("failed to create REST client: %w\nMake sure you're authenticated with `gh auth login`", err)
+	}
+
+	path := fmt.Sprintf("repos/%s/%s/pulls/%d/requested_reviewers", target.Owner, target.Repo, target.Number)
+	body := map[string]interface{}{
+		"reviewers": reviewers,
+	}
+
+	jsonBody, err := json.Marshal(body)
+	if err != nil {
+		return fmt.Errorf("failed to encode request body: %w", err)
+	}
+
+	err = client.Post(path, bytes.NewReader(jsonBody), nil)
+	if err != nil {
+		return fmt.Errorf("failed to request reviewers: %w", err)
+	}
+
+	return nil
 }

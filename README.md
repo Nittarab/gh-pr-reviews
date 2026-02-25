@@ -36,6 +36,9 @@ gh pr-reviews --no-comments owner/repo 42
 
 # Include resolved threads (hidden by default)
 gh pr-reviews --resolved owner/repo 42
+
+# Request review from specific users
+gh pr-reviews --request-review alice,bob owner/repo 42
 ```
 
 ## Flags
@@ -47,6 +50,7 @@ gh pr-reviews --resolved owner/repo 42
 | `--reviewers` | bool | false | List reviewers summary table and exit |
 | `--no-comments` | bool | false | Suppress conversation-level comments |
 | `--resolved` | bool | false | Include resolved threads (hidden by default) |
+| `--request-review` | string | (none) | Request review from users (comma-separated logins) |
 
 ## Output Format
 
