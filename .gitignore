@@ -1,0 +1,16 @@
+# Binary
+gh-pr-reviews
+gh-pr-reviews.exe
+
+# Go
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
