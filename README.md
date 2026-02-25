@@ -8,6 +8,14 @@ A GitHub CLI extension that fetches and displays PR reviews, inline comments, an
 gh extension install Nittarab/gh-pr-reviews
 ```
 
+### Agent Skill (for Claude Code / OpenCode)
+
+Give your AI coding agent the ability to fetch PR reviews:
+
+```bash
+npx skills add Nittarab/gh-pr-reviews@skills
+```
+
 ## Usage
 
 ```bash
